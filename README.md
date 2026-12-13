@@ -1,4 +1,18 @@
+<div align="center">
+
 # tune
+
+**YouTube Music without a browser, through yt-dlp and mpv, from the companion app and the desktop.**<br>
+The music of [Agent OS](https://github.com/abzu-studio/agent-os), on its own.
+
+[![Release](https://img.shields.io/github/v/release/abzu-studio/mini-releases-tune?label=release&color=3341c9&style=flat-square)](https://github.com/abzu-studio/mini-releases-tune/releases/latest)
+[![Signed](https://img.shields.io/badge/builds-signed-3341c9?style=flat-square)](https://github.com/abzu-studio/agent-os/blob/main/docs/supply-chain.md#tool-releases)
+[![Rust](https://img.shields.io/badge/rust-LTO-0c1117?style=flat-square)](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/tune)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0c1117?style=flat-square)](LICENSE)
+
+[Install](#install) · [Releases](https://github.com/abzu-studio/mini-releases-tune/releases) · [Agent OS](https://github.com/abzu-studio/agent-os) · [Issues](https://github.com/abzu-studio/agent-os/issues)
+
+</div>
 
 YouTube Music for Agent OS (module `tune`), without a browser. YouTube
 Music's own web API answers search, feeds, lists, radio and lyrics; yt-dlp
@@ -117,3 +131,34 @@ it. It has the same Explore, lyrics, history, dislike and Up next editing as
 the companion tab. Playback needs mpv and yt-dlp from [Homebrew](https://brew.sh)
 (`brew install mpv yt-dlp`; the app says so when they are missing). Sign-in
 opens Google's page in Brave, Chrome or Edge, whichever is installed. Its accent colour follows your Mac's (System Settings, Appearance), or pick one in View > Accent; every Agent OS app shares the pick.
+
+## Install
+
+In [Agent OS](https://github.com/abzu-studio/agent-os) it is already there. On its own, on any x86-64 Linux with
+a Wayland desktop: download the latest release, check its signature against
+the Agent OS release key, and put it on your `PATH`.
+
+```sh
+u=https://github.com/abzu-studio/mini-releases-tune/releases/latest/download
+curl -fLO $u/tune-x86_64.tar.gz -fLO $u/SHA256SUMS -fLO $u/SHA256SUMS.sig
+curl -fLo release-signers https://raw.githubusercontent.com/abzu-studio/agent-os/main/.github/release-signers
+ssh-keygen -Y verify -f release-signers -I release@agent-os -n file -s SHA256SUMS.sig < SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
+tar xf tune-x86_64.tar.gz && install -Dm755 -t ~/.local/bin tune/tune
+```
+
+### macOS
+
+A full macOS app on the Liquid Glass UI kit, for macOS 26 or later on Apple silicon or
+Intel. Download [`tune-macos.dmg`](https://github.com/abzu-studio/mini-releases-tune/releases/latest/download/tune-macos.dmg)
+with `SHA256SUMS` and its signature, check them the same way (`shasum -a 256
+-c --ignore-missing SHA256SUMS` after `ssh-keygen -Y verify`), open it and
+drag tune to Applications. The app is open source and not notarized by Apple, so
+macOS refuses it the first time: choose **Open Anyway** in System Settings,
+Privacy & Security, or run `xattr -dr com.apple.quarantine /Applications/tune.app`
+once.
+
+## Source
+
+This repository is a read-only mirror of
+[`tools/crates/tune`](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/tune), updated on every change
+to it. Issues, ideas and pull requests go to [Agent OS](https://github.com/abzu-studio/agent-os).
